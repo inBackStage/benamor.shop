@@ -82,6 +82,7 @@ export function SiteSidebar({ open, onOpenChange }: { open: boolean; onOpenChang
           <ul className="space-y-0.5">
             <Group icon={<Tv className={ic} />} label={t("side.video")}>
               {leaf({ label: "Netflix", cat: "gaming", sub: "netflix" })}
+              {leaf({ label: "Crunchyroll", cat: "gaming", sub: "crunchyroll" })}
               {leaf({ label: "YouTube Premium", cat: "gaming", sub: "youtube-premium" })}
             </Group>
             <Group icon={<Bot className={ic} />} label="AI">
@@ -97,6 +98,13 @@ export function SiteSidebar({ open, onOpenChange }: { open: boolean; onOpenChang
           <p className="mt-4 px-2 font-display text-xs font-bold uppercase tracking-widest text-muted-foreground">{t("side.gaming")}</p>
           <ul className="space-y-0.5">
             <Group icon={<Coins className={ic} />} label={t("side.recharge")}>{gaming("topup")}</Group>
+<Group icon={<Package className={ic} />} label="Gift Cards">
+  {leaf({ label: "PlayStation", cat: "gift-cards", sub: "playstation" })}
+</Group>
+<Group icon={<Tv className={ic} />} label="Game Pass">
+  {leaf({ label: "Xbox Game Pass", cat: "game-pass", sub: "xbox" })}
+  {leaf({ label: "PC Xbox Game Pass", cat: "game-pass", sub: "pc" })}
+</Group>          
           </ul>
         </nav>
       </SheetContent>

@@ -13,7 +13,7 @@ export const Route = createFileRoute("/services/$category/$sub")({
     const s = getSub(params.category, params.sub);
     if (!c || !s) throw notFound();
     const page = getProductPage(c.id, s.id);
-    return { cat: c.id, sub: s.id, title: page ? `${page.title.fr} — ${s.id === "accounts" ? "Comptes" : page.kind === "editions" ? "Éditions" : page.rechargeSub ? `Recharge ${page.currency}` : "Abonnement"}` : s.name.fr, desc: s.description.fr };
+    return { cat: c.id, sub: s.id, title: page ? `${page.title.fr} — ${s.id === "accounts" ? "Comptes" : page.kind === "editions" ? "Éditions" : page.kind === "giftcards" ? "Cartes cadeaux" : page.rechargeSub ? `Recharge ${page.currency}` : "Abonnement"}` : s.name.fr, desc: s.description.fr };
   },
   head: ({ loaderData }) => ({
     meta: [

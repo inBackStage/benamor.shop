@@ -11,18 +11,14 @@ import gtaUltimateImage from "@/assets/gta-vi-ultimate-edition.webp";
 import gtaXboxStandardImage from "@/assets/gta-vi-xbox-standard.webp";
 import gtaXboxUltimateImage from "@/assets/gta-vi-xbox-ultimate.webp";
 
-export type TaxonomyId = "games" | "topups" | "accounts" | "streaming" | "music" | "subscriptions" | "giftcards" | "software" | "ai";
+export type TaxonomyId = "games" | "topups" | "accounts" | "streaming" | "music" | "subscriptions" | "giftcards" | "software" | "ai" | "mobile";
 
 export const taxonomy: { id: TaxonomyId; label: Localized }[] = [
-  { id: "games", label: { fr: "Jeux", en: "Games" } },
-  { id: "topups", label: { fr: "Recharges", en: "Top Ups" } },
-  { id: "accounts", label: { fr: "Comptes", en: "Accounts" } },
-  { id: "streaming", label: { fr: "Streaming", en: "Streaming" } },
-  { id: "music", label: { fr: "Musique", en: "Music" } },
+  { id: "games", label: { fr: "Gaming", en: "Gaming" } },
+  { id: "ai", label: { fr: "Outils IA", en: "AI Tools" } },
   { id: "subscriptions", label: { fr: "Abonnements", en: "Subscriptions" } },
   { id: "giftcards", label: { fr: "Cartes cadeaux", en: "Gift Cards" } },
-  { id: "software", label: { fr: "Logiciels", en: "Software" } },
-  { id: "ai", label: { fr: "Outils IA", en: "AI Tools" } },
+  { id: "mobile", label: { fr: "Mobile", en: "Mobile" } },
 ];
 
 export type IconName = "coins" | "fire" | "user" | "gem" | "tv" | "music" | "play" | "phone" | "gamepad" | "bot" | "store" | "code" | "package";
@@ -113,8 +109,58 @@ export const categories: Category[] = [
     subs: [
       { id: "accounts", name: { fr: "Comptes", en: "Accounts" }, description: { fr: "Comptes gaming et digitaux.", en: "Gaming and digital accounts." }, icon: "user", tags: ["games", "accounts"] },
       { id: "netflix", name: { fr: "Netflix", en: "Netflix" }, description: { fr: "Abonnements Netflix.", en: "Netflix subscriptions." }, icon: "tv", tags: ["streaming", "subscriptions"] },
+      { id: "crunchyroll", name: { fr: "Crunchyroll", en: "Crunchyroll" }, description: { fr: "Abonnements Crunchyroll.", en: "Crunchyroll subscriptions." }, icon: "play", tags: ["streaming", "subscriptions"] },
       { id: "spotify", name: { fr: "Spotify", en: "Spotify" }, description: { fr: "Abonnements Spotify.", en: "Spotify subscriptions." }, icon: "music", tags: ["music", "subscriptions"] },
       { id: "youtube-premium", name: { fr: "YouTube Premium", en: "YouTube Premium" }, description: { fr: "Abonnements YouTube Premium.", en: "YouTube Premium subscriptions." }, icon: "play", tags: ["streaming", "subscriptions"] },
+    ],
+  },
+  {
+  id: "gift-cards",
+  name: { fr: "Cartes cadeaux", en: "Gift Cards" },
+  tagline: { fr: "Cartes cadeaux PlayStation.", en: "PlayStation gift cards." },
+  icon: "package",
+  subs: [
+    {
+      id: "playstation",
+      name: { fr: "PlayStation", en: "PlayStation" },
+      description: {
+        fr: "Cartes cadeaux PlayStation — Région USA.",
+        en: "PlayStation Gift Cards — USA Region.",
+      },
+      icon: "play",
+      tags: ["giftcards"],
+    },
+  ],
+},
+  {
+    id: "game-pass",
+    name: { fr: "Game Pass", en: "Game Pass" },
+    tagline: {
+      fr: "Abonnements Xbox Game Pass.",
+      en: "Xbox Game Pass subscriptions.",
+    },
+    icon: "gamepad",
+    subs: [
+      {
+        id: "xbox",
+        name: { fr: "Xbox Game Pass", en: "Xbox Game Pass" },
+        description: {
+          fr: "Abonnements Xbox Game Pass.",
+          en: "Xbox Game Pass subscriptions.",
+        },
+        icon: "gamepad",
+        tags: ["subscriptions"],
+      },
+      {
+        id: "pc",
+        name: { fr: "PC Xbox Game Pass", en: "PC Xbox Game Pass" },
+        description: {
+          fr: "Abonnements PC Xbox Game Pass.",
+          en: "PC Xbox Game Pass subscriptions.",
+        },
+        icon: "gamepad",
+        tags: ["subscriptions"],
+      },
     ],
   },
   {
@@ -123,7 +169,7 @@ export const categories: Category[] = [
     tagline: { fr: "Forfaits internet Ooredoo, Tunisie Telecom et Orange.", en: "Ooredoo, Tunisie Telecom and Orange data plans." },
     icon: "phone",
     subs: [
-      { id: "internet", name: { fr: "Forfaits internet", en: "Data plans" }, description: { fr: "Forfaits internet mobile par opérateur.", en: "Mobile data plans by operator." }, icon: "phone", tags: ["topups"], externalPath: "/offres" },
+      { id: "internet", name: { fr: "Forfaits internet", en: "Data plans" }, description: { fr: "Forfaits internet mobile par opérateur.", en: "Mobile data plans by operator." }, icon: "phone", tags: ["mobile"], externalPath: "/offres" },
     ],
   },
   {
@@ -187,10 +233,10 @@ export const categories: Category[] = [
     tagline: { fr: "ChatGPT Plus, Gemini Pro et Claude Pro.", en: "ChatGPT Plus, Gemini Pro and Claude Pro." },
     icon: "bot",
     subs: [
-      { id: "chatgpt-plus", name: { fr: "ChatGPT Plus", en: "ChatGPT Plus" }, description: { fr: "Abonnements ChatGPT Plus.", en: "ChatGPT Plus subscriptions." }, icon: "bot", tags: ["ai", "subscriptions"] },
-      { id: "gemini-pro", name: { fr: "Gemini Pro", en: "Gemini Pro" }, description: { fr: "Abonnements Gemini Pro.", en: "Gemini Pro subscriptions." }, icon: "bot", tags: ["ai", "subscriptions"] },
-      { id: "canva-ai", name: { fr: "Canva AI", en: "Canva AI" }, description: { fr: "Canva AI — bientôt disponible.", en: "Canva AI — coming soon." }, icon: "bot", tags: ["ai", "subscriptions"] },
-      { id: "claude-pro", name: { fr: "Claude Pro", en: "Claude Pro" }, description: { fr: "Abonnements Claude Pro.", en: "Claude Pro subscriptions." }, icon: "bot", tags: ["ai", "subscriptions"] },
+      { id: "chatgpt-plus", name: { fr: "ChatGPT Plus", en: "ChatGPT Plus" }, description: { fr: "Abonnements ChatGPT Plus.", en: "ChatGPT Plus subscriptions." }, icon: "bot", tags: ["ai"] },
+      { id: "gemini-pro", name: { fr: "Gemini Pro", en: "Gemini Pro" }, description: { fr: "Abonnements Gemini Pro.", en: "Gemini Pro subscriptions." }, icon: "bot", tags: ["ai"] },
+      { id: "canva-ai", name: { fr: "Canva AI", en: "Canva AI" }, description: { fr: "Canva AI — bientôt disponible.", en: "Canva AI — coming soon." }, icon: "bot", tags: ["ai"] },
+      { id: "claude-pro", name: { fr: "Claude Pro", en: "Claude Pro" }, description: { fr: "Abonnements Claude Pro.", en: "Claude Pro subscriptions." }, icon: "bot", tags: ["ai"] },
     ],
   },
   {
@@ -241,21 +287,21 @@ const mobilePlans: Product[] = operators.flatMap((op) =>
     short: { fr: `Forfait internet mobile ${op.name}`, en: `${op.name} mobile data plan` },
     price: p.price,
     availability: "available" as const,
-    tags: ["topups" as const],
+    tags: ["mobile" as const],
     attributes: { operator: op.name, data: p.data },
   })),
 );
 
 const fcPackages: [string, number][] = [
-  ["140 coins", 4.99], ["210 coins", 9.99], ["310 coins", 14.99], ["550 coins", 21.99], ["750 coins", 29.99],
-  ["1040 coins", 36.99], ["2000 coins", 69.99], ["3000 coins", 99.99], ["5700 coins", 159.99], ["12800 coins", 319.99],
+  ["100 coins", 4.99],  ["300 coins", 12.99], ["500 coins", 19.99], 
+  ["1000 coins", 34.99], ["2000 coins", 69.99], ["3000 coins", 94.99], ["5000 coins", 149.99],["10000 coins", 284.99], ["15000 coins", 419.99],
 ];
 const confirmedGamePackages: Record<string, [string, number][]> = {
-  roblox: [["40 Robux", 2.99], ["80 Robux", 4.99], ["400 Robux", 21.99], ["800 Robux", 39.99], ["1200 Robux", 59.99], ["1700 Robux", 79.99], ["3150 Robux", 129.99]],
+  roblox: [["40 Robux", 2.99], ["80 Robux", 4.99], ["400 Robux", 19.99], ["800 Robux", 39.99], ["1200 Robux", 59.99], ["1700 Robux", 79.99], ["3150 Robux", 134.99]],
   efootball: fcPackages,
-  "brawl-stars": [["30 Gems", 4.99], ["80 Gems", 11.99], ["170 Gems", 19.99], ["360 Gems", 39.99], ["950 Gems", 99.99], ["Brawl Pass", 24.99], ["Brawl Pass Plus", 29.99]],
-  "free-fire": [["110 Diamonds", 4.99], ["210 Diamonds", 9.99], ["310 Diamonds", 13.99], ["550 Diamonds", 21.99], ["1040 Diamonds", 39.99], ["2040 Diamonds", 79.99], ["Weekly Membership", 9.99], ["Monthly Membership", 44.99]],
-    "clash-of-clans": [["80 B", 2.99], ["500 B", 9.99], ["1200 B", 17.99], ["2500 B", 17.99], ["6500 B", 79.99], ["14000 B", 164.99]],
+  "brawl-stars": [["30 Gems", 4.99], ["80 Gems", 11.99], ["170 Gems", 19.99], ["360 Gems", 39.99], ["950 Gems", 99.99], ["Brawl Pass", 19.99], ["Brawl Pass Plus", 29.99]],
+  "free-fire": [["110 Diamonds", 4.99], ["210 Diamonds", 9.99], ["310 Diamonds", 13.99], ["550 Diamonds", 19.99], ["1040 Diamonds", 39.99], ["2040 Diamonds", 79.99], ["Weekly Membership", 9.99], ["Monthly Membership", 39.99]],
+    "clash-of-clans": [["80 B", 2.99], ["500 B", 9.99], ["1200 B", 17.99], ["2500 B", 31.99], ["6500 B", 79.99], ["14000 B", 164.99]],
   "blood-strike": [["50", 2.99], ["100", 4.99], ["500", 21.99], ["1000", 39.99], ["2000", 79.99], ["5000", 199.99]],
 };
 
@@ -271,26 +317,24 @@ const gameProducts: Product[] = Object.entries(confirmedGamePackages).flatMap(([
   }));
 });
 
-const efootballSpecialOffers: Product[] = [
-  { id: "efootball-special-500", name: { fr: "Offre spéciale eFootball — 500 Coins", en: "eFootball Special Offer — 500 Coins" }, category: "efootball", sub: "coins", package: { fr: "500 Coins", en: "500 Coins" }, quantity: "500 Coins", price: 14, availability: "available", tags: ["games", "topups"], attributes: { offerType: "special" } },
-  { id: "efootball-special-1500", name: { fr: "Offre spéciale eFootball — 1500 Coins", en: "eFootball Special Offer — 1500 Coins" }, category: "efootball", sub: "coins", package: { fr: "1500 Coins", en: "1500 Coins" }, quantity: "1500 Coins", price: 35, availability: "available", tags: ["games", "topups"], attributes: { offerType: "special" } },
-  { id: "efootball-special-4500", name: { fr: "Offre spéciale eFootball — 4500 Coins", en: "eFootball Special Offer — 4500 Coins" }, category: "efootball", sub: "coins", package: { fr: "4500 Coins", en: "4500 Coins" }, quantity: "4500 Coins", price: 100, availability: "available", tags: ["games", "topups"], attributes: { offerType: "special" } },
-];
+
 
 const subscriptionProducts: Product[] = [
   { key: "ai/chatgpt-plus", price: 34.99 },
-  { key: "ai/gemini-pro", price: 29.99 },
-  { key: "ai/canva-ai", price: 19.99 },
+  { key: "ai/gemini-pro", price: 29.99, packageFr: "3 mois", packageEn: "3 months", quantity: "3 months", idSuffix: "3-months" },
+  { key: "ai/claude-pro", price: 79.99 },
+  { key: "ai/canva-ai", price: 9.99 },  
   { key: "gaming/netflix", price: 19.99 },
+  { key: "gaming/crunchyroll", price: 59.99, packageFr: "3 mois", packageEn: "3 months", quantity: "3 months", idSuffix: "3-months" },
   { key: "gaming/spotify", price: 11.99 },
-].flatMap(({ key, price }) => {
+].flatMap(({ key, price, packageFr = "1 mois", packageEn = "1 month", quantity = "1 month", idSuffix = "1-month" }) => {
   const page = subscriptionPages[key];
   const [category, sub] = key.split("/");
   if (!page || !category || !sub) return [];
   return [{
-    id: `${sub}-1-month`, category, sub,
-    name: { fr: `${page.title.fr} — 1 mois`, en: `${page.title.en} — 1 month` },
-    package: { fr: "1 mois", en: "1 month" }, quantity: "1 month", price,
+    id: `${sub}-${idSuffix}`, category, sub,
+    name: { fr: `${page.title.fr} — ${packageFr}`, en: `${page.title.en} — ${packageEn}` },
+    package: { fr: packageFr, en: packageEn }, quantity, price,
     ...(page.banner ? { image: page.banner } : {}), availability: "available" as const,
     tags: getSub(category, sub)?.tags ?? [],
   }];
@@ -303,8 +347,89 @@ const editionProducts: Product[] = [
   { id: "gta-vi-xbox-ultimate", category: "gta-vi", sub: "editions", name: { fr: "GTA VI Xbox — Ultimate Edition", en: "GTA VI Xbox — Ultimate Edition" }, package: { fr: "Ultimate Edition", en: "Ultimate Edition" }, price: 349.99, availability: "available", image: gtaXboxUltimateImage, tags: ["games"], attributes: { platform: "xbox" } },
 ];
 
-export const products: Product[] = [...mobilePlans, ...gameProducts, ...efootballSpecialOffers, ...subscriptionProducts, ...editionProducts];
 
+
+const playstationGiftCardProducts: Product[] = [
+  { id: "ps-gift-card-10-usd", category: "gift-cards", sub: "playstation", name: { fr: "Carte cadeau PlayStation 10 USD — USA", en: "PlayStation Gift Card 10 USD — USA" }, package: { fr: "10 USD — Région USA", en: "10 USD — USA Region" }, quantity: "10 USD", price: 39.99, availability: "available", tags: ["giftcards"], attributes: { region: "USA" } },
+  { id: "ps-gift-card-25-usd", category: "gift-cards", sub: "playstation", name: { fr: "Carte cadeau PlayStation 25 USD — USA", en: "PlayStation Gift Card 25 USD — USA" }, package: { fr: "25 USD — Région USA", en: "25 USD — USA Region" }, quantity: "25 USD", price: 94.99, availability: "available", tags: ["giftcards"], attributes: { region: "USA" } },
+  { id: "ps-gift-card-50-usd", category: "gift-cards", sub: "playstation", name: { fr: "Carte cadeau PlayStation 50 USD — USA", en: "PlayStation Gift Card 50 USD — USA" }, package: { fr: "50 USD — Région USA", en: "50 USD — USA Region" }, quantity: "50 USD", price: 189.99, availability: "available", tags: ["giftcards"], attributes: { region: "USA" } },
+  { id: "ps-gift-card-75-usd", category: "gift-cards", sub: "playstation", name: { fr: "Carte cadeau PlayStation 75 USD — USA", en: "PlayStation Gift Card 75 USD — USA" }, package: { fr: "75 USD — Région USA", en: "75 USD — USA Region" }, quantity: "75 USD", price: 279.99, availability: "available", tags: ["giftcards"], attributes: { region: "USA" } },
+  { id: "ps-gift-card-100-usd", category: "gift-cards", sub: "playstation", name: { fr: "Carte cadeau PlayStation 100 USD — USA", en: "PlayStation Gift Card 100 USD — USA" }, package: { fr: "100 USD — Région USA", en: "100 USD — USA Region" }, quantity: "100 USD", price: 369.99, availability: "available", tags: ["giftcards"], attributes: { region: "USA" } },
+];
+const gamePassProducts: Product[] = [
+  // Xbox Game Pass
+  {
+    id: "xbox-game-pass-1-month",
+    category: "game-pass",
+    sub: "xbox",
+    name: { fr: "Xbox Game Pass — 1 mois", en: "Xbox Game Pass — 1 Month" },
+    package: { fr: "1 mois", en: "1 Month" },
+    price: 49.99,
+    availability: "available",
+    tags: ["subscriptions"],
+  },
+  {
+    id: "xbox-game-pass-3-months",
+    category: "game-pass",
+    sub: "xbox",
+    name: { fr: "Xbox Game Pass — 3 mois", en: "Xbox Game Pass — 3 Months" },
+    package: { fr: "3 mois", en: "3 Months" },
+    price: 109.99,
+    availability: "available",
+    tags: ["subscriptions"],
+  },
+  {
+    id: "xbox-game-pass-6-months",
+    category: "game-pass",
+    sub: "xbox",
+    name: { fr: "Xbox Game Pass — 6 mois", en: "Xbox Game Pass — 6 Months" },
+    package: { fr: "6 mois", en: "6 Months" },
+    price: 169.99,
+    availability: "available",
+    tags: ["subscriptions"],
+  },
+
+  // PC Xbox Game Pass
+  {
+    id: "pc-xbox-game-pass-1-month",
+    category: "game-pass",
+    sub: "pc",
+    name: { fr: "PC Xbox Game Pass — 1 mois", en: "PC Xbox Game Pass — 1 Month" },
+    package: { fr: "1 mois", en: "1 Month" },
+    price: 49.99,
+    availability: "available",
+    tags: ["subscriptions"],
+  },
+  {
+    id: "pc-xbox-game-pass-3-months",
+    category: "game-pass",
+    sub: "pc",
+    name: { fr: "PC Xbox Game Pass — 3 mois", en: "PC Xbox Game Pass — 3 Months" },
+    package: { fr: "3 mois", en: "3 Months" },
+    price: 99.99,
+    availability: "available",
+    tags: ["subscriptions"],
+  },
+  {
+    id: "pc-xbox-game-pass-6-months",
+    category: "game-pass",
+    sub: "pc",
+    name: { fr: "PC Xbox Game Pass — 6 mois", en: "PC Xbox Game Pass — 6 Months" },
+    package: { fr: "6 mois", en: "6 Months" },
+    price: 149.99,
+    availability: "available",
+    tags: ["subscriptions"],
+  },
+];
+
+export const products: Product[] = [
+  ...mobilePlans,
+  ...gameProducts,  
+  ...subscriptionProducts,
+  ...editionProducts,
+  ...playstationGiftCardProducts,
+  ...gamePassProducts,
+];
 /** Availability and a confirmed price are both required for any purchase link. */
 export function canPurchase(product: Product) {
   return product.availability === "available" && product.price != null;

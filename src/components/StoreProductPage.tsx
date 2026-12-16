@@ -116,20 +116,29 @@ export function StoreProductPage({ page, category, sub, list: fullList }: { page
   const editions = page.kind === "editions";
   const [platform, setPlatform] = useState<string>();
   const list = editions ? (platform ? fullList.filter((p) => p.attributes?.["platform"] === platform) : []) : fullList;
-  const specialOffers = category === "efootball" && sub === "coins"
-    ? list.filter((p) => p.attributes?.offerType === "special")
-    : [];
-  const regularList = list.filter((p) => p.attributes?.offerType !== "special");
+  const regularList = list;
   const [selectedId, setSelectedId] = useState(regularList.find((p) => p.availability === "available")?.id ?? regularList[0]?.id);
   const selected = list.find((p) => p.id === selectedId) ?? list[0];
   const accounts = sub === "accounts";
-  const service = !page.rechargeSub;
+  const giftcards = page.kind === "giftcards";
+  const gamepass = page.kind === "gamepass";
+  const service = !page.rechargeSub && !giftcards && !gamepass;
   const choosePlatform = (id: string) => {
     setPlatform(id);
     const next = fullList.filter((p) => p.attributes?.["platform"] === id);
     setSelectedId((next.find((p) => p.availability === "available") ?? next[0])?.id);
   };
-  const sectionName = accounts ? t("side.accounts") : editions ? t("store.editions") : service ? t("store.subscription") : t("side.recharge");
+  const sectionName = accounts
+  ? t("side.accounts")
+  : editions
+    ? t("store.editions")
+    : giftcards
+      ? l({ fr: "Cartes cadeaux", en: "Gift Cards" })
+      : gamepass
+        ? "Game Pass"
+        : service
+          ? t("store.subscription")
+          : t("side.recharge");
 
   return (
     <main className="store-page mx-auto max-w-6xl px-4 pb-12 pt-5 sm:pt-8" data-theme={page.theme}>
@@ -162,52 +171,23 @@ export function StoreProductPage({ page, category, sub, list: fullList }: { page
       ) : (
         <div className="grid gap-7 md:grid-cols-[minmax(0,1fr)_19rem] lg:gap-9">
           <section className="min-w-0" aria-labelledby="packages-heading">
-            {specialOffers.length > 0 && (
-              <section className="mt-10 rounded-xl border border-store-accent/40 bg-store-accent/5 p-4 sm:p-6" aria-labelledby="special-offers-heading">
-                <h2 id="special-offers-heading" className="mb-5 font-display text-xl font-bold text-store-accent sm:text-2xl">
-                  {l({ fr: "OFFRES SPÉCIALES", en: "SPECIAL OFFERS" })}
-                </h2>
-                <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3" data-testid="special-offers-grid">
-                  {specialOffers.map((p) => {
-                    const active = p.id === selected?.id;
-                    const artwork = page.artwork;
-                    return (
-                      <Button key={p.id} type="button" variant="package" aria-pressed={active}
-                        aria-label={`${l(p.package ?? p.name)} — ${formatTnd(p.price!)}`}
-                        onClick={() => setSelectedId(p.id)}
-                        className="store-package relative h-full overflow-hidden rounded-lg border border-store-accent/40 transition duration-200 hover:border-store-accent">
-                        <div className="product-media relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden">
-                          {artwork && (
-                            <span className="artwork-float absolute inset-0 flex items-center justify-center p-2">
-                              <img src={artwork} alt={page.currency || l(page.title)} width={400} height={300} loading="lazy" decoding="async" className="h-full w-full object-contain" />
-                            </span>
-                          )}
-                          <span className="absolute right-2 top-2 rounded-full bg-store-accent px-2 py-1 text-[10px] font-bold text-store-on-accent">SPECIAL</span>
-                          {active && <span className="absolute left-2 top-2 grid h-6 w-6 place-items-center rounded-full bg-store-accent text-store-on-accent"><Check className="h-3.5 w-3.5" /></span>}
-                        </div>
-                        <div className="w-full flex-1 p-3 sm:p-4">
-                          <h3 className="break-words font-display text-lg font-bold sm:text-xl">{l(p.package ?? p.name)}</h3>
-                          <p className="mt-2 font-display text-base font-bold text-store-accent sm:text-lg">{formatTnd(p.price!)}</p>
-                        </div>
-                      </Button>
-                    );
-                  })}
-                </div>
-              </section>
-            )}
-            <h2 id="packages-heading" className="mb-4 font-display text-lg font-bold">{editions ? t("store.editions") : service ? t("store.subscription") : t("store.packages")}</h2>
+            <h2 id="packages-heading" className="mb-4 font-display text-lg font-bold">
+  {gamepass ? "Game Pass" : editions ? t("store.editions") : service ? t("store.subscription") : t("store.packages")}
+</h2>
             <div className={`grid grid-cols-2 gap-3 sm:gap-4 ${editions ? "" : "lg:grid-cols-3"}`} data-testid="package-grid">
               {regularList.map((p) => {
                 const active = p.id === selected.id;
                 const artwork = editions ? p.image : page.artwork ?? (service ? page.banner : undefined);
                 return (
                   <Button key={p.id} type="button" variant="package" aria-pressed={active} aria-label={`${l(p.package ?? p.name)} — ${p.price != null ? formatTnd(p.price) : t("products.onRequest")}`} onClick={() => setSelectedId(p.id)} className="store-package relative h-full overflow-hidden rounded-lg transition duration-200">
-                    <div className={`product-media relative flex w-full items-center justify-center overflow-hidden ${editions ? "aspect-[4/5]" : "aspect-[4/3]"}`}>
-                      {artwork ? <span className={`artwork-float${editions ? " edition-float" : ""} absolute inset-0 flex items-center justify-center ${editions ? "p-3 sm:p-4" : "p-2"}`}><img src={artwork} alt={editions ? l(p.package ?? p.name) : page.currency || l(page.title)} width={400} height={300} loading="lazy" decoding="async" className="h-full w-full object-contain" /></span> : (
-                        <div className="flex flex-col items-center gap-2 text-muted-foreground"><ImageIcon className="h-7 w-7" aria-hidden /><span className="text-xs font-normal">{t("store.artwork")}</span></div>
-                      )}
-                      <span className={`absolute right-2 top-2 grid h-6 w-6 place-items-center rounded-full border ${active ? "border-store-accent bg-store-accent text-store-on-accent" : "border-border bg-card"}`} aria-hidden>{active && <Check className="h-3.5 w-3.5" />}</span>
-                    </div>
+{!gamepass && (
+  <div className={`product-media relative flex w-full items-center justify-center overflow-hidden ${editions ? "aspect-[4/5]" : "aspect-[4/3]"}`}>
+    {artwork ? <span className={`artwork-float${editions ? " edition-float" : ""} absolute inset-0 flex items-center justify-center ${editions ? "p-3 sm:p-4" : "p-2"}`}><img src={artwork} alt={editions ? l(p.package ?? p.name) : page.currency || l(page.title)} width={400} height={300} loading="lazy" decoding="async" className="h-full w-full object-contain" /></span> : (
+      <div className="flex flex-col items-center gap-2 text-muted-foreground"><ImageIcon className="h-7 w-7" aria-hidden /><span className="text-xs font-normal">{t("store.artwork")}</span></div>
+    )}
+    <span className={`absolute right-2 top-2 grid h-6 w-6 place-items-center rounded-full border ${active ? "border-store-accent bg-store-accent text-store-on-accent" : "border-border bg-card"}`} aria-hidden>{active && <Check className="h-3.5 w-3.5" />}</span>
+  </div>
+)}
                     <div className="w-full flex-1 p-3 sm:p-4">
                       <h3 className="break-words font-display text-lg font-bold sm:text-xl">{l(p.package ?? p.name)}</h3>
                       {editions && <p className={`mt-2 text-xs font-bold ${canPurchase(p) ? "text-whatsapp" : "text-muted-foreground"}`}>{canPurchase(p) ? t("products.available") : t("store.outOfStock")}</p>}

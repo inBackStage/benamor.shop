@@ -1,3 +1,6 @@
+import xboxBanner from "@/assets/xbox-logo.jpg";
+import playstationGiftCardsBanner from "@/assets/playstation-giftcards-banner.webp";
+import playstationGiftCardsArtwork from "@/assets/playstation-giftcards-artwork.webp";
 import bloodStrikeBanner from "@/assets/blood-strike-banner.jpeg";
 import bloodStrikeGold from "@/assets/blood-strike-gold.png";
 import clashOfClansBanner from "@/assets/clash-of-clans-banner.webp";
@@ -20,6 +23,7 @@ import robloxCurrency from "@/assets/roblox-robux-cutout.png";
 import chatBanner from "@/assets/chat-banner.webp";
 import geminiBanner from "@/assets/gemini-banner.jpg";
 import netflixBanner from "@/assets/netflix-banner.webp";
+import crunchyrollBanner from "@/assets/crunchyroll-banner.webp";
 import youtubeBanner from "@/assets/youtube-premium-banner.png";
 import fortniteBanner from "@/assets/fortnite_banner.jpg";
 import fortniteCurrency from "@/assets/fortnite-vbucks-cutout.png";
@@ -31,16 +35,17 @@ import brawlBanner from "@/assets/brawl_stars_banner.jpeg";
 import shadowBanner from "@/assets/shadow-fight-4-arena.jpg";
 import shadowGems from "@/assets/shadow-fight-gems.webp";
 import canvaBanner from "@/assets/canva-ai.png";
+import claudeBanner from "@/assets/claude-pro-banner.webp";
 import brawlCurrency from "@/assets/brawl_stars_coins.png";
 export type ProductPage = {
   title: Localized;
   currency: string;
-  theme: "cod" | "pubg" | "roblox" | "valorant" | "fc" | "freefire" | "chat" | "gemini" | "spotify" | "netflix" | "youtube" | "fortnite" | "gta" | "clash" | "brawl" | "shadowfight" | "canva"| "bloodstrike" | "clashofclans";
+  theme: "cod" | "pubg" | "roblox" | "valorant" | "fc" | "freefire" | "chat" | "gemini" | "spotify" | "netflix" | "youtube" | "fortnite" | "gta" | "clash" | "brawl" | "shadowfight" | "canva"| "bloodstrike" | "clashofclans" | "playstation";
   banner?: string;
   artwork?: string;
   previewArtwork?: boolean;
   rechargeSub?: string;
-  kind?: "editions";
+  kind?: "editions" | "giftcards" | "gamepass";
 };
 
 // Original uploaded filenames are preserved. Missing artwork is intentionally undefined.
@@ -67,9 +72,33 @@ export const subscriptionPages: Record<string, ProductPage> = {
   "ai/chatgpt-plus": { title: { fr: "ChatGPT Plus", en: "ChatGPT Plus" }, currency: "", theme: "chat", banner: chatBanner },
   "ai/gemini-pro": { title: { fr: "Gemini Pro", en: "Gemini Pro" }, currency: "", theme: "gemini", banner: geminiBanner },
   "ai/canva-ai": { title: { fr: "Canva AI", en: "Canva AI" }, currency: "", theme: "canva", banner: canvaBanner },
+  "ai/claude-pro": { title: { fr: "Claude Pro", en: "Claude Pro" }, currency: "", theme: "chat", banner: claudeBanner },  
   "gaming/spotify": { title: { fr: "Spotify", en: "Spotify" }, currency: "", theme: "spotify", banner: spotifyBanner },
   "gaming/netflix": { title: { fr: "Netflix Premium 4K", en: "Netflix Premium 4K" }, currency: "", theme: "netflix", banner: netflixBanner },
+  "gaming/crunchyroll": { title: { fr: "Crunchyroll Premium", en: "Crunchyroll Premium" }, currency: "", theme: "netflix", banner: crunchyrollBanner },
   "gaming/youtube-premium": { title: { fr: "YouTube Premium", en: "YouTube Premium" }, currency: "", theme: "youtube", banner: youtubeBanner },
+  "gift-cards/playstation": {
+    title: { fr: "Cartes cadeaux PlayStation", en: "PlayStation Gift Cards" },
+    currency: "USD · USA Region",
+    theme: "playstation",
+    banner: playstationGiftCardsBanner,
+    artwork: playstationGiftCardsArtwork,
+    kind: "giftcards",
+  },
+  "game-pass/xbox": {
+    title: { fr: "Xbox Game Pass", en: "Xbox Game Pass" },
+    currency: "",
+    theme: "playstation",
+    banner: xboxBanner,
+    kind: "gamepass",
+  },
+  "game-pass/pc": {
+    title: { fr: "PC Xbox Game Pass", en: "PC Xbox Game Pass" },
+    currency: "",
+    theme: "playstation",
+    banner: xboxBanner,
+    kind: "gamepass",
+  },
 };
 
 export function getProductPage(category: string, sub: string): ProductPage | undefined {
