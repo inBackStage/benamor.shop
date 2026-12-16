@@ -1,0 +1,339 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-glow: var(--primary-glow);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-whatsapp: var(--whatsapp);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-store-accent: var(--store-accent);
+  --color-store-on-accent: var(--store-on-accent);
+  --color-store-surface: var(--store-surface);
+  --color-cover-foreground: var(--cover-foreground);
+  --color-cover-muted: var(--cover-muted);
+  --font-brand: "Permanent Marker", cursive;
+  --font-display: "Chakra Petch", sans-serif;
+  --font-sans: "Manrope", sans-serif;
+}
+
+:root {
+  --radius: 0.9rem;
+  --background: oklch(0.12 0.02 295);
+  --foreground: oklch(0.97 0.01 300);
+  --card: oklch(0.17 0.035 295);
+  --card-foreground: oklch(0.97 0.01 300);
+  --popover: oklch(0.17 0.035 295);
+  --popover-foreground: oklch(0.97 0.01 300);
+  --primary: oklch(0.6 0.27 300);
+  --primary-foreground: oklch(0.99 0 0);
+  --primary-glow: oklch(0.75 0.2 305);
+  --secondary: oklch(0.22 0.05 295);
+  --secondary-foreground: oklch(0.97 0.01 300);
+  --muted: oklch(0.2 0.03 295);
+  --muted-foreground: oklch(0.72 0.04 300);
+  --accent: oklch(0.28 0.09 300);
+  --accent-foreground: oklch(0.97 0.01 300);
+  --whatsapp: oklch(0.72 0.17 150);
+  --destructive: oklch(0.6 0.22 25);
+  --border: oklch(0.3 0.06 300 / 60%);
+  --input: oklch(0.3 0.06 300);
+  --ring: oklch(0.75 0.2 305);
+  --gradient-primary: linear-gradient(135deg, var(--primary), var(--primary-glow));
+  --shadow-glow: 0 0 30px -5px color-mix(in oklab, var(--primary) 70%, transparent);
+  --cover-foreground: oklch(0.99 0 0);
+  --cover-muted: oklch(0.87 0.01 300);
+  --cover-shade: oklch(0.12 0.02 295);
+  --gradient-cover: linear-gradient(to top, color-mix(in oklab, var(--cover-shade) 96%, transparent), color-mix(in oklab, var(--cover-shade) 5%, transparent) 80%);
+  --shadow-navigation: 0 6px 22px -10px color-mix(in oklab, var(--foreground) 22%, transparent), 0 1px 0 color-mix(in oklab, var(--cover-foreground) 7%, transparent) inset;
+}
+
+html.light {
+  --background: #F8F7FC;
+  --foreground: #201A2E;
+  --card: #FFFFFF;
+  --card-foreground: #201A2E;
+  --popover: #FFFFFF;
+  --popover-foreground: #201A2E;
+  --primary: #8B5CF6;
+  --primary-foreground: #FFFFFF;
+  --primary-glow: #7C3AED;
+  --secondary: #F1EEFA;
+  --secondary-foreground: #201A2E;
+  --muted: #F1EEFA;
+  --muted-foreground: #5B5370;
+  --accent: #EDE7FE;
+  --accent-foreground: #201A2E;
+  --whatsapp: oklch(0.58 0.15 150);
+  --border: #E6E1F2;
+  --input: #DDD6EE;
+  --ring: #8B5CF6;
+  --gradient-primary: linear-gradient(135deg, #8B5CF6, #A78BFA);
+  --shadow-glow: 0 1px 2px rgb(32 26 46 / 0.04), 0 8px 24px -10px rgb(139 92 246 / 0.28);
+  color-scheme: light;
+}
+html:not(.light) { color-scheme: dark; }
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; border-radius: 6px; }
+}
+
+@utility bg-gradient-brand { background-image: var(--gradient-primary); }
+@utility shadow-glow { box-shadow: var(--shadow-glow); }
+@utility text-glow { text-shadow: 0 0 24px color-mix(in oklab, var(--primary) 80%, transparent); }
+
+@keyframes float-up {
+  from { transform: translateY(0); opacity: 0; }
+  10% { opacity: 1; }
+  to { transform: translateY(-110vh); opacity: 0; }
+}
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.08); }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes offer-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.94); filter: blur(7px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+@keyframes check-pop {
+  0% { opacity: 0; transform: scale(0.3) rotate(-20deg); }
+  60% { opacity: 1; transform: scale(1.3) rotate(6deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes swap-in { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0) rotate(-1.4deg); }
+  50% { transform: translateY(-9px) rotate(1.4deg); }
+}
+@keyframes glow-pulse {
+  0%, 100% { filter: drop-shadow(0 14px 18px color-mix(in oklab, var(--glow, var(--primary)) 32%, transparent)); }
+  50% { filter: drop-shadow(0 22px 30px color-mix(in oklab, var(--glow, var(--primary)) 55%, transparent)); }
+}
+@utility animate-float-up { animation: float-up linear infinite; }
+@utility animate-pulse-glow { animation: pulse-glow 6s ease-in-out infinite; }
+@utility animate-rise { animation: rise 0.8s ease-out both; }
+@utility animate-offer-in { animation: offer-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i, 0) * 60ms); }
+@utility animate-check-pop { animation: check-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+@utility animate-swap-in { animation: swap-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Product-page identities are scoped; the existing BEN AMOR theme stays unchanged. */
+.store-page {
+  --store-accent: oklch(0.78 0.16 85);
+  --store-on-accent: oklch(0.15 0.015 80);
+  --store-surface: color-mix(in oklab, var(--store-accent) 6%, var(--card));
+  --store-shadow: 0 0 0 1px var(--store-accent), 0 8px 24px -16px color-mix(in oklab, var(--store-accent) 65%, transparent);
+}
+.store-page[data-theme="cod"] { --store-accent: oklch(0.8 0.17 85); }
+.store-page[data-theme="clash"], .store-page[data-theme="brawl"] { --store-accent: oklch(0.8 0.17 85); }
+html.light .store-page[data-theme="clash"], html.light .store-page[data-theme="brawl"] { --store-accent: oklch(0.53 0.12 70); --store-on-accent: var(--cover-foreground); }
+.store-page[data-theme="pubg"] { --store-accent: oklch(0.8 0.15 70); }
+.store-page[data-theme="roblox"] { --store-accent: oklch(0.77 0.13 225); }
+.store-page[data-theme="valorant"] { --store-accent: oklch(0.72 0.2 22); }
+.store-page[data-theme="fc"] { --store-accent: oklch(0.78 0.17 160); }
+.store-page[data-theme="freefire"] { --store-accent: oklch(0.8 0.18 55); }
+.store-page[data-theme="chat"] { --store-accent: oklch(0.77 0.14 175); }
+.store-page[data-theme="gemini"] { --store-accent: oklch(0.78 0.13 240); }
+.store-page[data-theme="spotify"] { --store-accent: oklch(0.8 0.22 145); }
+html.light .store-page[data-theme="valorant"] { --store-accent: oklch(0.53 0.21 22); --store-on-accent: oklch(0.99 0 0); }
+html.light .store-page[data-theme="cod"], html.light .store-page[data-theme="pubg"] { --store-accent: oklch(0.53 0.12 70); --store-on-accent: oklch(0.99 0 0); }
+html.light .store-page[data-theme="roblox"], html.light .store-page[data-theme="gemini"] { --store-accent: oklch(0.48 0.12 235); --store-on-accent: oklch(0.99 0 0); }
+html.light .store-page[data-theme="fc"], html.light .store-page[data-theme="chat"], html.light .store-page[data-theme="spotify"] { --store-accent: oklch(0.46 0.12 155); --store-on-accent: oklch(0.99 0 0); }
+html.light .store-page[data-theme="freefire"] { --store-accent: oklch(0.52 0.16 45); --store-on-accent: oklch(0.99 0 0); }
+.store-package[aria-pressed="true"] { border-color: var(--store-accent); background: var(--store-surface); box-shadow: var(--store-shadow); }
+.store-purchase-bar { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+body:has(.store-page) { padding-bottom: 8rem; }
+@media (min-width: 768px) { body:has(.store-page) { padding-bottom: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+.store-page[data-theme="netflix"], .store-page[data-theme="youtube"] { --store-accent: oklch(0.65 0.23 27); }
+html.light .store-page[data-theme="netflix"], html.light .store-page[data-theme="youtube"] { --store-accent: oklch(0.52 0.21 27); --store-on-accent: oklch(0.99 0 0); }
+/* Product imagery: soft accent glow, no inner frames; hover lift only on pointer devices. */
+.product-media { --glow: var(--store-accent, var(--primary)); background: radial-gradient(ellipse at 50% 60%, color-mix(in oklab, var(--glow) 18%, transparent), transparent 70%), var(--secondary); }
+.store-banner { border-radius: 0.75rem; box-shadow: 0 18px 48px -28px color-mix(in oklab, var(--store-accent) 70%, transparent); }
+@media (hover: hover) {
+  .product-media img { transition: transform 300ms ease; }
+  .group:hover .product-media img, .store-package:hover .product-media img { transform: scale(1.04); }
+  .store-package:hover { box-shadow: 0 10px 28px -18px color-mix(in oklab, var(--store-accent) 80%, transparent); }
+}
+
+/* Premium floating currency artwork: transparent cut-out, gentle drift + rotation, pulsing accent glow. */
+.artwork-float { animation: float-soft 5.5s ease-in-out infinite; will-change: transform; }
+.artwork-float img { animation: glow-pulse 5.5s ease-in-out infinite; }
+/* Package cards: no rectangular thumbnail background — only a soft ambient glow behind the floating coins. */
+.store-package .product-media { background: radial-gradient(ellipse 55% 42% at 50% 70%, color-mix(in oklab, var(--glow) 18%, transparent), transparent 70%); }
+.store-package .product-media img { object-fit: contain; }
+@media (hover: hover) {
+  .store-package:hover .artwork-float img { transform: scale(1.07); }
+}
+@media (max-width: 767px) { .artwork-float { animation-duration: 7.5s; } }
+
+/* New identities never alter existing game artwork effects. */
+.store-page[data-theme="fortnite"] { --store-accent: oklch(0.76 0.2 305); --store-on-accent: oklch(0.14 0.03 300); }
+.store-page[data-theme="gta"] { --store-accent: oklch(0.78 0.15 350); --store-on-accent: oklch(0.16 0.03 340); }
+html.light .store-page[data-theme="fortnite"] { --store-accent: oklch(0.51 0.23 305); --store-on-accent: var(--cover-foreground); }
+html.light .store-page[data-theme="gta"] { --store-accent: oklch(0.5 0.2 350); --store-on-accent: var(--cover-foreground); }
+.store-page[data-theme="shadowfight"], .store-page[data-theme="canva"] { --store-accent: oklch(0.72 0.2 305); --store-on-accent: oklch(0.14 0.03 300); }
+html.light .store-page[data-theme="shadowfight"], html.light .store-page[data-theme="canva"] { --store-accent: oklch(0.5 0.22 305); --store-on-accent: var(--cover-foreground); }
+.featured-scrim { background: var(--gradient-cover); }
+.featured-deal:hover { box-shadow: var(--shadow-glow); }
+.floating-header { pointer-events: none; }
+.floating-header > div, .floating-header > nav { pointer-events: auto; }
+.nav-bubble, .floating-controls > :is(button, a), .floating-brand {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--card) 82%, transparent);
+  backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: var(--shadow-navigation);
+  transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+}
+@media (hover: hover) {
+  .nav-bubble:hover, .floating-controls > :is(button, a):hover, .floating-brand:hover { transform: translateY(-2px); border-color: var(--primary-glow); }
+}
+.floating-search { border-radius: 999px; background: color-mix(in oklab, var(--card) 88%, transparent); box-shadow: var(--shadow-navigation); }
+.floating-search input { border-radius: 999px; }
+.floating-controls > a[aria-label="WhatsApp"] { background: var(--whatsapp); color: var(--cover-foreground); }
+@media (max-width: 379px) {
+  .floating-header > div:first-child { grid-template-columns: auto minmax(0,1fr); gap: 6px; }
+  .floating-controls { gap: 4px; }
+  .floating-controls > button:has(svg), .floating-controls > a:not(.floating-brand) { width: 32px; height: 36px; padding-inline: 0; }
+  .floating-brand img { width: 36px; height: 36px; }
+  .floating-controls > button:not(:has(svg)) { height: 36px; padding-inline: 8px; font-size: 10px; }
+}
+.logo-intro {
+  position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
+  overflow: hidden; isolation: isolate; background:
+    radial-gradient(ellipse at 50% 48%, color-mix(in oklab, var(--primary-glow) 20%, transparent), transparent 42%),
+    radial-gradient(ellipse at 50% 100%, color-mix(in oklab, var(--primary) 12%, transparent), transparent 55%),
+    var(--background);
+  pointer-events: none; animation: intro-screen 3s ease both;
+}
+.logo-intro::before, .logo-intro::after {
+  content: ""; position: absolute; z-index: -1; width: min(72vw, 34rem); aspect-ratio: 1;
+  border: 1px solid color-mix(in oklab, var(--primary-glow) 22%, transparent);
+  border-radius: 50%; animation: intro-ring 3.4s ease-out infinite;
+}
+.logo-intro::after { width: min(92vw, 44rem); animation-delay: .55s; opacity: .55; }
+.intro-glow {
+  position: absolute; width: min(58vw, 24rem); aspect-ratio: 1; border-radius: 50%;
+  background: var(--primary-glow); filter: blur(90px); opacity: .16;
+  animation: intro-pulse 2s ease-in-out infinite alternate;
+}
+.logo-intro-content { display: flex; flex-direction: column; align-items: center; gap: 1.8rem; }
+.logo-intro-mark { position: relative; animation: intro-mark 2.8s cubic-bezier(0.22,1,0.36,1) both; }
+.logo-intro-mark::before {
+  content: ""; position: absolute; inset: -16px; border-radius: 50%;
+  border: 1px solid color-mix(in oklab, var(--primary-glow) 45%, transparent);
+  box-shadow: 0 0 35px color-mix(in oklab, var(--primary-glow) 22%, transparent);
+  animation: intro-halo 2s ease-in-out infinite;
+}
+.logo-intro-mark img {
+  position: relative; width: 10rem; height: 10rem; border-radius: 50%;
+  box-shadow: 0 0 28px color-mix(in oklab, var(--primary-glow) 38%, transparent), var(--shadow-glow);
+}
+.intro-welcome {
+  display: flex; gap: clamp(3px, 1vw, 9px); font-family: var(--font-display);
+  font-size: clamp(1.35rem, 5vw, 2rem); font-weight: 800; letter-spacing: .22em;
+  color: var(--foreground); text-shadow: 0 0 22px color-mix(in oklab, var(--primary-glow) 55%, transparent);
+}
+.intro-welcome span { opacity: 0; transform: translateY(14px); animation: intro-letter .55s cubic-bezier(.2,.8,.2,1) forwards; }
+@keyframes intro-screen { 0%, 78% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+@keyframes intro-mark { 0% { opacity: 0; transform: scale(.78) translateY(12px); } 35%, 78% { opacity: 1; transform: scale(1) translateY(0); } 100% { opacity: 0; transform: scale(1.08); } }
+@keyframes intro-letter { to { opacity: 1; transform: translateY(0); } }
+@keyframes intro-ring { 0% { transform: scale(.72); opacity: 0; } 35% { opacity: .65; } 100% { transform: scale(1.12); opacity: 0; } }
+@keyframes intro-pulse { from { transform: scale(.85); opacity: .1; } to { transform: scale(1.12); opacity: .24; } }
+@keyframes intro-halo { 0%, 100% { transform: scale(.96); opacity: .55; } 50% { transform: scale(1.06); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .logo-intro { display: none; } }
+
+/* GTA VI edition artwork: same floating motion as currency art, with a soft purple halo. */
+.edition-float { --glow: var(--primary-glow); }
+.edition-float img { border-radius: 0.75rem; max-width: 100%; max-height: 100%; width: auto !important; height: auto !important; box-shadow: 0 14px 34px -14px color-mix(in oklab, var(--primary-glow) 65%, transparent); }
+.store-package:has(.edition-float) .product-media { background: radial-gradient(ellipse 70% 55% at 50% 55%, color-mix(in oklab, var(--primary-glow) 22%, transparent), transparent 72%), color-mix(in oklab, var(--card) 70%, var(--background)); }
+/* Borderless platform stage: a centered logo with a restrained floating glow. */
+.platform-logo { background: radial-gradient(ellipse at 50% 50%, color-mix(in oklab, var(--primary-glow) 18%, transparent), transparent 68%); }
+.platform-logo-image { width: 160px; height: 160px; max-width: 75%; max-height: 100%; filter: drop-shadow(0 12px 12px color-mix(in oklab, var(--background) 75%, transparent)) drop-shadow(0 0 16px color-mix(in oklab, var(--primary-glow) 24%, transparent)); }
+.platform-logo-invert { filter: invert(1) drop-shadow(0 12px 12px color-mix(in oklab, var(--background) 75%, transparent)) drop-shadow(0 0 16px color-mix(in oklab, var(--primary-glow) 24%, transparent)); }
+html.light .platform-logo-invert { filter: drop-shadow(0 10px 12px color-mix(in oklab, var(--primary-glow) 24%, transparent)); }
+@media (max-width: 639px) { .platform-logo-image { width: 104px; height: 104px; } }
+@media (prefers-reduced-motion: reduce) { .platform-card, .platform-logo-image { transition: none; transform: none; } .platform-card:hover, .platform-card:hover .platform-logo-image { transform: none; } }
+.platform-card[aria-pressed="true"] { box-shadow: 0 0 0 1px var(--store-accent), 0 14px 36px -16px color-mix(in oklab, var(--primary-glow) 75%, transparent); }
+@media (hover: hover) { .platform-card:hover { box-shadow: 0 14px 36px -18px color-mix(in oklab, var(--primary-glow) 70%, transparent); } }
+
+/* Homepage bottom-centre floating dock (Instagram-style). */
+.home-dock {
+  position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); z-index: 45;
+  transform: translateX(-50%); display: flex; gap: 4px; padding: 6px; max-width: calc(100vw - 24px);
+  border-radius: 999px; border: 1px solid color-mix(in oklab, var(--primary-glow) 35%, var(--border));
+  background: color-mix(in oklab, var(--background) 82%, transparent);
+  backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: 0 18px 40px -12px color-mix(in oklab, var(--primary) 45%, transparent), 0 4px 14px -6px color-mix(in oklab, var(--background) 80%, transparent);
+  animation: dock-in 0.6s cubic-bezier(.2,.8,.2,1) both;
+  pointer-events: auto; overflow-x: auto; scrollbar-width: none;
+}
+.home-dock a {
+  display: inline-flex; align-items: center; justify-content: center; height: 42px; padding-inline: 16px; border-radius: 999px; white-space: nowrap;
+  font-family: var(--font-display); font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--muted-foreground);
+  transition: color .25s, background .25s, transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s;
+}
+.home-dock a:hover { color: var(--foreground); transform: translateY(-2px); background: color-mix(in oklab, var(--primary) 18%, transparent); }
+.home-dock a[data-status="active"] { color: var(--primary-foreground); background: linear-gradient(135deg, var(--primary), var(--primary-glow)); box-shadow: 0 6px 18px -6px var(--primary-glow); }
+@media (max-width: 639px) { .home-dock { gap: 2px; padding: 5px; } .home-dock a { height: 40px; padding-inline: 12px; font-size: 11px; } }
+@keyframes dock-in { from { opacity: 0; transform: translate(-50%, 24px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@media (prefers-reduced-motion: reduce) { .home-dock { animation: none; } }
+
+/* Homepage logo: neon halo, metallic rim and a slow light sweep (overlay only; logo pixels untouched). */
+.logo-premium { position: relative; display: block; overflow: hidden; isolation: isolate;
+  border-color: color-mix(in oklab, var(--primary-glow) 70%, transparent);
+  animation: logo-neon 4.5s ease-in-out infinite; }
+.logo-premium::before { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: 1; pointer-events: none;
+  background: linear-gradient(150deg, color-mix(in oklab, var(--cover-foreground) 28%, transparent), transparent 38%, transparent 70%, color-mix(in oklab, var(--primary-glow) 22%, transparent));
+  mix-blend-mode: soft-light; }
+.logo-premium::after { content: ""; position: absolute; inset: -20%; z-index: 2; pointer-events: none;
+  background: linear-gradient(115deg, transparent 40%, color-mix(in oklab, var(--cover-foreground) 55%, transparent) 50%, transparent 60%);
+  transform: translateX(-120%); animation: logo-sweep 5s cubic-bezier(.4,0,.2,1) infinite; }
+@keyframes logo-neon {
+  0%, 100% { box-shadow: 0 0 0 1px color-mix(in oklab, var(--primary-glow) 35%, transparent), 0 0 14px -2px color-mix(in oklab, var(--primary) 60%, transparent), 0 6px 16px -8px var(--primary); }
+  50% { box-shadow: 0 0 0 1px color-mix(in oklab, var(--primary-glow) 60%, transparent), 0 0 24px 0 color-mix(in oklab, var(--primary-glow) 65%, transparent), 0 8px 20px -8px var(--primary); }
+}
+@keyframes logo-sweep { 0%, 55% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
+@media (hover: hover) { .logo-premium:hover { transform: translateY(-2px) scale(1.04); } }
+@media (prefers-reduced-motion: reduce) { .logo-premium, .logo-premium::after { animation: none; } }
+
+/* Supplied eFootball cover: centered, proportional and floating within its existing banner. */
+.efootball-banner { padding: 12px; overflow: visible; background: radial-gradient(ellipse at center, color-mix(in oklab, var(--primary-glow) 18%, transparent), transparent 72%); }
+.efootball-banner img { border-radius: 0.75rem; box-shadow: 0 14px 34px -14px color-mix(in oklab, var(--primary-glow) 65%, transparent); }
+@media (prefers-reduced-motion: reduce) { .efootball-banner img { animation: none; } }

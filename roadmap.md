@@ -1,0 +1,31 @@
+# Roadmap
+- [x] Update requested game offers, Spotify and internet prices; verify TND ordering
+- [x] Apply shared homepage/sidebar game order and Coming Soon states
+- [x] Replace and center supplied eFootball banner with floating glow; verify desktop/mobile
+- [x] Refine GTA VI platform logos and verify desktop/mobile selection
+- [x] Set Netflix Premium 4K 20 TND, ChatGPT Plus 35 TND and Gemini Pro 30 TND monthly offers; verify ordering
+- [x] Add Clash Royale and Brawl Stars pages, uploaded artwork, games-grid and navigation links; preserve existing games
+- [x] Verify new game pages and lossless image-loading improvements
+- [ ] Add Clash Royale offer quantities and prices (waiting for user confirmation)
+- [x] Add homepage Featured Deals and GTA VI editions (Standard 239.9 TND available; Ultimate out of stock)
+- [x] Add Fortnite catalog/banner and isolated V-Bucks artwork without unconfirmed prices
+- [x] Add lightweight first-visit logo intro and floating bubble navigation; remove only top Gaming link
+- [x] Verify new pages, stock restrictions, ordering, themes and mobile navigation
+- [ ] Supply separate GTA VI Ultimate Edition artwork (waiting for user upload)
+- [x] Confirm Fortnite offers are not available yet; show Coming Soon without quantities or prices
+- [x] Remove sidebar Marketplace/Software and expand Forfaits to three working operator links
+- [x] Enable shop Streaming filter with existing Netflix/YouTube service pages only; verify without invented offers
+- [x] Remove homepage Digital Subscriptions and move existing genuine reviews directly below services
+- [x] Replace only Internet Services Orange artwork with supplied SVG; preserve other logos/cards
+- [x] Add Music taxonomy; keep Spotify under Music/Subscriptions, Netflix/YouTube under Streaming; verify unchanged ordering and review form
+- [x] Correct existing compilation/preview errors only; verify preview without adding features
+- [x] Remove slogans, contact section from home; move forfaits to /offres
+- [x] Add visible global search and working dark/light and French/English controls to home and plans; verify navigation and saved preferences
+- [x] Master upgrade: category/subcategory pages, product data structure, global search, filter panel, EN/FR, dark/light, product cards, tests
+- [x] Sidebar nav, Google sign-in, phone sign-in screen (SMS provider pending), new logo
+- [x] Add supplied gaming and subscription offers to the shared catalog without invented listings
+- [x] Reuse uploaded same-game artwork and add shared Recharge/Accounts product-page design
+- [x] Verify exact pricing, selection, mobile/desktop layout, image mapping and WhatsApp orders
+- [x] Replace eFootball banner and Coins artwork; complete Valorant, Roblox, Chat and Gemini visuals with supplied uploads
+- [x] Premium hub polish: floating currency artwork with accent glow, homepage Digital Subscriptions + FAQ + final WhatsApp CTA (no fake popularity/reviews — no real data)
+- [ ] Supply missing artwork: free-fire-diamonds.png (waiting for user upload; clean placeholder remains)
